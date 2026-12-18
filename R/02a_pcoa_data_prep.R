@@ -5,6 +5,8 @@ library(ape)        # for pcoa
 library(vegan) # for robustness
 
 
+subset_agri <- F
+
 # pcoa ####
 ## select variables ####
 

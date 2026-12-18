@@ -2,7 +2,7 @@
 
 # Models ####
 library("brms")
-run_models <- F
+run_models <- T
 
 pred_resp_phylo <- pred_resp %>% 
   left_join(coords_matched_86 %>% select(soc_id, phylo))
@@ -34,11 +34,21 @@ if (run_models){
                                  coef = "momatri_cat1")),
                  cores = 4, iter = 4000, seed = 42)
   
-  saveRDS(mod_axis1_phylo, here::here("output/models/mod_axis1_phylo"))
-  saveRDS(mod_axis1_nophylo, here::here("output/models/mod_axis1_nophylo"))
+  if(subset_agri){
+    saveRDS(mod_axis1_phylo, here::here("output/models/mod_axis1_phylo_subset_agri"))
+    saveRDS(mod_axis1_nophylo, here::here("output/models/mod_axis1_nophylo_subset_agri"))
+  } else{
+    saveRDS(mod_axis1_phylo, here::here("output/models/mod_axis1_phylo"))
+    saveRDS(mod_axis1_nophylo, here::here("output/models/mod_axis1_nophylo"))
+  }
 } else{
-  mod_axis1_phylo <- readRDS(here::here("output/models/mod_axis1_phylo"))
-  mod_axis1_nophylo <- readRDS(here::here("output/models/mod_axis1_nophylo"))
+  if(subset_agri){
+    mod_axis1_phylo <- readRDS(here::here("output/models/mod_axis1_phylo_subset_agri"))
+    mod_axis1_nophylo <- readRDS(here::here("output/models/mod_axis1_nophylo_subset_agri"))
+  } else{
+    mod_axis1_phylo <- readRDS(here::here("output/models/mod_axis1_phylo"))
+    mod_axis1_nophylo <- readRDS(here::here("output/models/mod_axis1_nophylo"))
+  }
 }
 
 summary(mod_axis1_phylo)
